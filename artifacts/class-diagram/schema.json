@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FlemingJohn/claude-artifact/artifacts/class-diagram/schema.json",
+  "title": "Class diagram",
+  "description": "UML classes, their members and the lines between them, drawn by class-diagram.html.",
+  "type": "object",
+  "required": ["kind", "classes"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "class"
+    },
+    "title": {
+      "type": "string",
+      "description": "Shown in the top bar."
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/class"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
+    }
+  },
+  "$defs": {
+    "class": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique id that relationships point to."
+        },
+        "name": {
+          "type": "string",
+          "description": "Class name. Start it with a stereotype such as <<interface>> or <<abstract>> to show it in italics."
+        },
+        "x": {
+          "type": "number",
+          "description": "Left edge in pixels. Leave x and y out on every class to get an automatic layout."
+        },
+        "y": {
+          "type": "number",
+          "description": "Top edge in pixels."
+        },
+        "members": {
+          "type": "array",
+          "description": "One string per attribute or method. Start with + - # or ~ for visibility and put the type after the last colon. A member with ( is a method and goes in the lower section.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string",
+          "description": "Id of the class at the plain end of the line: the child, the implementer, the user or the part."
+        },
+        "to": {
+          "type": "string",
+          "description": "Id of the class at the arrow or diamond end: the parent, the interface, what is used or the whole."
+        },
+        "type": {
+          "enum": ["association", "inheritance", "implementation", "dependency", "aggregation", "composition"],
+          "description": "Defaults to association."
+        },
+        "fromLabel": {
+          "type": "string",
+          "description": "Multiplicity or role at the from end, such as 0..*."
+        },
+        "label": {
+          "type": "string",
+          "description": "Name shown in the middle of the line."
+        },
+        "toLabel": {
+          "type": "string",
+          "description": "Multiplicity or role at the to end, such as 1."
+        }
+      }
+    }
+  }
+}
