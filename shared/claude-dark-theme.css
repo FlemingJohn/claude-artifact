@@ -1,0 +1,137 @@
+:root {
+  --color-background: #262624;
+  --color-canvas: #1f1e1d;
+  --color-canvas-dot: #3a3935;
+  --color-surface: #30302e;
+  --color-surface-raised: #3a3a37;
+  --color-surface-hover: #44443f;
+  --color-text: #faf9f5;
+  --color-text-secondary: #c2c0b6;
+  --color-text-muted: #9a988f;
+  --color-rule: #4a4944;
+  --color-line: #c2c0b6;
+  --color-accent: #d97757;
+  --color-accent-strong: #c96442;
+  --color-accent-soft: rgb(217 119 87 / 0.16);
+  --color-foreign: #6a9bcc;
+  --color-warning: #f28b82;
+  --color-overlay: rgb(0 0 0 / 0.55);
+
+  --font-heading: "Copernicus", "Tiempos Headline", "Tiempos Text", ui-serif, Georgia, "Times New Roman", serif;
+  --font-interface: "Styrene B", "Anthropic Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-code: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --size-text-small: 0.8125rem;
+  --size-text-body: 0.9375rem;
+  --size-text-heading: 1.25rem;
+  --size-text-item: 0.8125rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+
+  --radius-small: 6px;
+  --radius-medium: 10px;
+  --radius-large: 14px;
+  --line-width: 1.5px;
+  --button-height: 2rem;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-interface);
+  font-size: var(--size-text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--button-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--size-text-small);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background: var(--color-surface-hover);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.button:focus-visible,
+.text-field:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.button-primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #1f1e1d;
+  font-weight: 600;
+}
+
+.button-primary:hover {
+  background: var(--color-accent-strong);
+}
+
+.button-chosen {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
+.text-field {
+  height: var(--button-height);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-small);
+  background: var(--color-canvas);
+  font-size: var(--size-text-small);
+}
