@@ -1,0 +1,37 @@
+{
+  "kind": "er",
+  "title": "Online shop",
+  "tables": [
+    {
+      "id": "customers",
+      "name": "customers",
+      "columns": ["id int PK", "name varchar", "email varchar", "created_at timestamp"]
+    },
+    {
+      "id": "addresses",
+      "name": "addresses",
+      "columns": ["id int PK", "customer_id int FK", "line_one varchar", "city varchar", "postcode varchar"]
+    },
+    {
+      "id": "orders",
+      "name": "orders",
+      "columns": ["id int PK", "customer_id int FK", "status varchar", "placed_at timestamp"]
+    },
+    {
+      "id": "order_items",
+      "name": "order_items",
+      "columns": ["order_id int PK FK", "product_id int PK FK", "quantity int", "unit_price decimal"]
+    },
+    {
+      "id": "products",
+      "name": "products",
+      "columns": ["id int PK", "name varchar", "price decimal", "stock int"]
+    }
+  ],
+  "relationships": [
+    { "from": "customers", "to": "addresses", "fromEnd": "one", "toEnd": "zeroOrMany", "label": "lives at" },
+    { "from": "customers", "to": "orders", "fromEnd": "one", "toEnd": "zeroOrMany", "label": "places" },
+    { "from": "orders", "to": "order_items", "fromEnd": "one", "toEnd": "many", "label": "contains" },
+    { "from": "products", "to": "order_items", "fromEnd": "one", "toEnd": "zeroOrMany", "label": "appears in" }
+  ]
+}
