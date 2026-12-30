@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FlemingJohn/claude-artifact/artifacts/er-diagram/schema.json",
+  "title": "ER diagram",
+  "description": "Tables, their columns and the relationships between them, drawn by er-diagram.html.",
+  "type": "object",
+  "required": ["kind", "tables"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "er"
+    },
+    "title": {
+      "type": "string",
+      "description": "Shown in the top bar."
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/table"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
+    }
+  },
+  "$defs": {
+    "table": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique id that relationships point to. Use the table name."
+        },
+        "name": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number",
+          "description": "Left edge in pixels. Leave x and y out on every table to get an automatic layout."
+        },
+        "y": {
+          "type": "number",
+          "description": "Top edge in pixels."
+        },
+        "columns": {
+          "type": "array",
+          "description": "One string per column: name first, then its type, then PK and or FK.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string",
+          "description": "Id of the table at the start of the line."
+        },
+        "to": {
+          "type": "string",
+          "description": "Id of the table at the end of the line."
+        },
+        "fromEnd": {
+          "$ref": "#/$defs/end",
+          "description": "How many rows of the from table take part. Defaults to one."
+        },
+        "toEnd": {
+          "$ref": "#/$defs/end",
+          "description": "How many rows of the to table take part. Defaults to many."
+        },
+        "fromLabel": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "description": "Verb shown in the middle of the line, such as places."
+        },
+        "toLabel": {
+          "type": "string"
+        }
+      }
+    },
+    "end": {
+      "enum": ["one", "zeroOrOne", "many", "zeroOrMany"]
+    }
+  }
+}
