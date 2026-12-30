@@ -1,0 +1,35 @@
+{
+  "name": "claude-artifact",
+  "description": "Plain HTML, CSS and JavaScript artifacts in Claude's dark theme. Each one draws the JSON in its diagram-data block, and its skill says how to write that JSON.",
+  "shared": {
+    "theme": "shared/claude-dark-theme.css",
+    "styles": ["shared/diagram-editor.css"],
+    "scripts": ["shared/diagram-geometry.js", "shared/diagram-layout.js", "shared/diagram-history.js", "shared/diagram-editor.js"]
+  },
+  "artifacts": [
+    {
+      "name": "ER diagram",
+      "kind": "er",
+      "folder": "artifacts/er-diagram",
+      "html": "artifacts/er-diagram/er-diagram.html",
+      "styles": "artifacts/er-diagram/er-diagram.css",
+      "script": "artifacts/er-diagram/er-diagram.js",
+      "schema": "artifacts/er-diagram/schema.json",
+      "example": "artifacts/er-diagram/example.json",
+      "skill": "artifacts/er-diagram/SKILL.md",
+      "use_for": "Database tables, columns, primary and foreign keys, and how tables relate."
+    },
+    {
+      "name": "Class diagram",
+      "kind": "class",
+      "folder": "artifacts/class-diagram",
+      "html": "artifacts/class-diagram/class-diagram.html",
+      "styles": "artifacts/class-diagram/class-diagram.css",
+      "script": "artifacts/class-diagram/class-diagram.js",
+      "schema": "artifacts/class-diagram/schema.json",
+      "example": "artifacts/class-diagram/example.json",
+      "skill": "artifacts/class-diagram/SKILL.md",
+      "use_for": "UML classes, interfaces, attributes, methods, inheritance and other links between classes."
+    }
+  ]
+}
