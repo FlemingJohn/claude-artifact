@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class diagram</title>
+  <meta name="claude:search" content="An editor for UML class diagrams in a dark theme with an orange accent. Classes with attributes and methods sit on a dotted canvas, joined by association, inheritance, implementation, dependency, aggregation and composition lines. People drag classes, double-click to type members, connect edges and edit the diagram as JSON. Also called a UML class designer.">
+  <link rel="stylesheet" href="../../shared/claude-dark-theme.css">
+  <link rel="stylesheet" href="../../shared/diagram-editor.css">
+  <link rel="stylesheet" href="class-diagram.css">
+</head>
+<body>
+  <div class="editor">
+    <header class="top-bar">
+      <h1 class="brand">Class <span class="brand-accent">diagram</span></h1>
+      <input id="title-field" class="text-field title-field" aria-label="Diagram title">
+      <nav class="top-bar-actions">
+        <button id="add-button" class="button button-primary" type="button">Add class</button>
+        <button id="tidy-button" class="button" type="button">Tidy</button>
+        <button id="undo-button" class="button" type="button">Undo</button>
+        <button id="redo-button" class="button" type="button">Redo</button>
+        <button id="json-button" class="button" type="button">JSON</button>
+      </nav>
+    </header>
+    <main class="workspace">
+      <section id="canvas" class="canvas" aria-label="Diagram canvas">
+        <div id="viewport" class="viewport">
+          <svg class="line-layer" viewBox="-5000 -5000 20000 20000" aria-hidden="true">
+            <defs>
+              <marker id="marker-triangle" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+                <path class="marker-hollow" d="M2 2 L15 8 L2 14 Z"/>
+              </marker>
+              <marker id="marker-open-arrow" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+                <path class="marker-open" d="M3 2 L15 8 L3 14"/>
+              </marker>
+              <marker id="marker-hollow-diamond" viewBox="0 0 24 16" refX="23" refY="8" markerWidth="24" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+                <path class="marker-hollow" d="M1 8 L12 2.5 L23 8 L12 13.5 Z"/>
+              </marker>
+              <marker id="marker-filled-diamond" viewBox="0 0 24 16" refX="23" refY="8" markerWidth="24" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+                <path class="marker-filled" d="M1 8 L12 2.5 L23 8 L12 13.5 Z"/>
+              </marker>
+            </defs>
+            <g id="line-group"></g>
+            <path id="draft-line" class="line-draft" d=""/>
+          </svg>
+          <div id="item-layer" class="item-layer"></div>
+        </div>
+        <div id="connection-panel" class="connection-panel" hidden></div>
+        <p id="hint-bar" class="hint-bar"></p>
+        <div class="canvas-controls">
+          <button id="zoom-out-button" class="button" type="button" aria-label="Zoom out">&minus;</button>
+          <button id="fit-button" class="button" type="button">Fit</button>
+          <button id="zoom-in-button" class="button" type="button" aria-label="Zoom in">+</button>
+        </div>
+      </section>
+      <aside id="json-panel" class="json-panel" hidden>
+        <h2 class="json-panel-heading">Diagram JSON</h2>
+        <textarea id="json-field" class="json-field" spellcheck="false" aria-label="Diagram JSON"></textarea>
+        <p id="json-message" class="json-message"></p>
+        <div class="json-actions">
+          <button id="copy-button" class="button" type="button">Copy</button>
+          <button id="load-button" class="button" type="button">Open file</button>
+          <input id="file-input" class="file-input" type="file" accept=".json,application/json">
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script type="application/json" id="diagram-data">
+{
+  "kind": "class",
+  "title": "Pet clinic",
+  "classes": [
+    {
+      "id": "animal",
+      "name": "<<abstract>> Animal",
+      "members": ["# name: String", "# age: int", "+ speak(): String", "+ describe(): String"]
+    },
+    {
+      "id": "dog",
+      "name": "Dog",
+      "members": ["- breed: String", "+ speak(): String", "+ fetch(): void"]
+    },
+    {
+      "id": "cat",
+      "name": "Cat",
+      "members": ["- isIndoor: boolean", "+ speak(): String"]
+    },
+    {
+      "id": "vaccinatable",
+      "name": "<<interface>> Vaccinatable",
+      "members": ["+ vaccinate(vaccine: Vaccine): void"]
+    },
+    {
+      "id": "owner",
+      "name": "Owner",
+      "members": ["- name: String", "- phone: String", "+ addPet(pet: Animal): void"]
+    },
+    {
+      "id": "collar",
+      "name": "Collar",
+      "members": ["- tagNumber: String"]
+    },
+    {
+      "id": "vaccine",
+      "name": "Vaccine",
+      "members": ["- code: String", "- givenOn: Date"]
+    }
+  ],
+  "relationships": [
+    { "from": "dog", "to": "animal", "type": "inheritance" },
+    { "from": "cat", "to": "animal", "type": "inheritance" },
+    { "from": "dog", "to": "vaccinatable", "type": "implementation" },
+    { "from": "animal", "to": "owner", "type": "aggregation", "fromLabel": "0..*", "toLabel": "1", "label": "belongs to" },
+    { "from": "collar", "to": "dog", "type": "composition", "fromLabel": "0..1" },
+    { "from": "vaccinatable", "to": "vaccine", "type": "dependency", "label": "uses" }
+  ]
+}
+  </script>
+  <script src="../../shared/diagram-geometry.js"></script>
+  <script src="../../shared/diagram-layout.js"></script>
+  <script src="../../shared/diagram-history.js"></script>
+  <script src="../../shared/diagram-editor.js"></script>
+  <script src="class-diagram.js"></script>
+</body>
+</html>
