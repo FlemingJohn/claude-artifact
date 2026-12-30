@@ -1,0 +1,33 @@
+.kind-er .item-name {
+  border-radius: 4px 4px 0 0;
+  background: var(--color-accent-soft);
+}
+
+.kind-er .row {
+  padding-left: var(--space-2);
+}
+
+.marker-slot {
+  display: inline-flex;
+  flex: none;
+  gap: 1px;
+  width: 1.75rem;
+}
+
+.key-icon,
+.link-icon {
+  width: 0.8125rem;
+  height: 0.8125rem;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.key-icon {
+  stroke: var(--color-accent);
+}
+
+.link-icon {
+  stroke: var(--color-foreign);
+}
