@@ -1,0 +1,49 @@
+{
+  "kind": "class",
+  "title": "Pet clinic",
+  "classes": [
+    {
+      "id": "animal",
+      "name": "<<abstract>> Animal",
+      "members": ["# name: String", "# age: int", "+ speak(): String", "+ describe(): String"]
+    },
+    {
+      "id": "dog",
+      "name": "Dog",
+      "members": ["- breed: String", "+ speak(): String", "+ fetch(): void"]
+    },
+    {
+      "id": "cat",
+      "name": "Cat",
+      "members": ["- isIndoor: boolean", "+ speak(): String"]
+    },
+    {
+      "id": "vaccinatable",
+      "name": "<<interface>> Vaccinatable",
+      "members": ["+ vaccinate(vaccine: Vaccine): void"]
+    },
+    {
+      "id": "owner",
+      "name": "Owner",
+      "members": ["- name: String", "- phone: String", "+ addPet(pet: Animal): void"]
+    },
+    {
+      "id": "collar",
+      "name": "Collar",
+      "members": ["- tagNumber: String"]
+    },
+    {
+      "id": "vaccine",
+      "name": "Vaccine",
+      "members": ["- code: String", "- givenOn: Date"]
+    }
+  ],
+  "relationships": [
+    { "from": "dog", "to": "animal", "type": "inheritance" },
+    { "from": "cat", "to": "animal", "type": "inheritance" },
+    { "from": "dog", "to": "vaccinatable", "type": "implementation" },
+    { "from": "animal", "to": "owner", "type": "aggregation", "fromLabel": "0..*", "toLabel": "1", "label": "belongs to" },
+    { "from": "collar", "to": "dog", "type": "composition", "fromLabel": "0..1" },
+    { "from": "vaccinatable", "to": "vaccine", "type": "dependency", "label": "uses" }
+  ]
+}
