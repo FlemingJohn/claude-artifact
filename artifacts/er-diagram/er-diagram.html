@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ER diagram</title>
+  <meta name="claude:search" content="An editor for entity relationship diagrams in a dark theme with an orange accent. Tables with columns and PK and FK keys sit on a dotted canvas, joined by crow&#39;s foot lines for one, zero or one, one or many and zero or many. People drag tables, double-click to type columns, connect edges and edit the diagram as JSON. Also called an ERD or database schema designer.">
+  <link rel="stylesheet" href="../../shared/claude-dark-theme.css">
+  <link rel="stylesheet" href="../../shared/diagram-editor.css">
+  <link rel="stylesheet" href="er-diagram.css">
+</head>
+<body>
+  <div class="editor">
+    <header class="top-bar">
+      <h1 class="brand">ER <span class="brand-accent">diagram</span></h1>
+      <input id="title-field" class="text-field title-field" aria-label="Diagram title">
+      <nav class="top-bar-actions">
+        <button id="add-button" class="button button-primary" type="button">Add table</button>
+        <button id="tidy-button" class="button" type="button">Tidy</button>
+        <button id="undo-button" class="button" type="button">Undo</button>
+        <button id="redo-button" class="button" type="button">Redo</button>
+        <button id="json-button" class="button" type="button">JSON</button>
+      </nav>
+    </header>
+    <main class="workspace">
+      <section id="canvas" class="canvas" aria-label="Diagram canvas">
+        <div id="viewport" class="viewport">
+          <svg class="line-layer" viewBox="-5000 -5000 20000 20000" aria-hidden="true">
+            <defs>
+              <marker id="marker-one" viewBox="0 0 20 16" refX="20" refY="8" markerWidth="20" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+                <path class="marker-open" d="M9 2 V14 M14 2 V14"/>
+              </marker>
+              <marker id="marker-zero-or-one" viewBox="0 0 20 16" refX="20" refY="8" markerWidth="20" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+                <circle class="marker-hollow" cx="5" cy="8" r="3.5"/>
+                <path class="marker-open" d="M14 2 V14"/>
+              </marker>
+              <marker id="marker-many" viewBox="0 0 20 16" refX="20" refY="8" markerWidth="20" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+                <path class="marker-open" d="M5 2 V14 M9 8 L20 2 M9 8 L20 14 M9 8 L20 8"/>
+              </marker>
+              <marker id="marker-zero-or-many" viewBox="0 0 20 16" refX="20" refY="8" markerWidth="20" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+                <circle class="marker-hollow" cx="4.5" cy="8" r="3.5"/>
+                <path class="marker-open" d="M10 8 L20 2 M10 8 L20 14 M10 8 L20 8"/>
+              </marker>
+            </defs>
+            <g id="line-group"></g>
+            <path id="draft-line" class="line-draft" d=""/>
+          </svg>
+          <div id="item-layer" class="item-layer"></div>
+        </div>
+        <div id="connection-panel" class="connection-panel" hidden></div>
+        <p id="hint-bar" class="hint-bar"></p>
+        <div class="canvas-controls">
+          <button id="zoom-out-button" class="button" type="button" aria-label="Zoom out">&minus;</button>
+          <button id="fit-button" class="button" type="button">Fit</button>
+          <button id="zoom-in-button" class="button" type="button" aria-label="Zoom in">+</button>
+        </div>
+      </section>
+      <aside id="json-panel" class="json-panel" hidden>
+        <h2 class="json-panel-heading">Diagram JSON</h2>
+        <textarea id="json-field" class="json-field" spellcheck="false" aria-label="Diagram JSON"></textarea>
+        <p id="json-message" class="json-message"></p>
+        <div class="json-actions">
+          <button id="copy-button" class="button" type="button">Copy</button>
+          <button id="load-button" class="button" type="button">Open file</button>
+          <input id="file-input" class="file-input" type="file" accept=".json,application/json">
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script type="application/json" id="diagram-data">
+{
+  "kind": "er",
+  "title": "Online shop",
+  "tables": [
+    {
+      "id": "customers",
+      "name": "customers",
+      "columns": ["id int PK", "name varchar", "email varchar", "created_at timestamp"]
+    },
+    {
+      "id": "addresses",
+      "name": "addresses",
+      "columns": ["id int PK", "customer_id int FK", "line_one varchar", "city varchar", "postcode varchar"]
+    },
+    {
+      "id": "orders",
+      "name": "orders",
+      "columns": ["id int PK", "customer_id int FK", "status varchar", "placed_at timestamp"]
+    },
+    {
+      "id": "order_items",
+      "name": "order_items",
+      "columns": ["order_id int PK FK", "product_id int PK FK", "quantity int", "unit_price decimal"]
+    },
+    {
+      "id": "products",
+      "name": "products",
+      "columns": ["id int PK", "name varchar", "price decimal", "stock int"]
+    }
+  ],
+  "relationships": [
+    { "from": "customers", "to": "addresses", "fromEnd": "one", "toEnd": "zeroOrMany", "label": "lives at" },
+    { "from": "customers", "to": "orders", "fromEnd": "one", "toEnd": "zeroOrMany", "label": "places" },
+    { "from": "orders", "to": "order_items", "fromEnd": "one", "toEnd": "many", "label": "contains" },
+    { "from": "products", "to": "order_items", "fromEnd": "one", "toEnd": "zeroOrMany", "label": "appears in" }
+  ]
+}
+  </script>
+  <script src="../../shared/diagram-geometry.js"></script>
+  <script src="../../shared/diagram-layout.js"></script>
+  <script src="../../shared/diagram-history.js"></script>
+  <script src="../../shared/diagram-editor.js"></script>
+  <script src="er-diagram.js"></script>
+</body>
+</html>
