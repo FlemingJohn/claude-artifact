@@ -1,0 +1,7 @@
+.kind-class .item-name.is-emphasised {
+  font-style: italic;
+}
+
+.kind-class .part-plain {
+  color: var(--color-text);
+}
