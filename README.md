@@ -1,11 +1,12 @@
 # claude-artifact
 
-Diagram artifacts in Claude's dark theme, written in plain HTML, CSS and JavaScript. Each artifact draws a JSON file, and each comes with a skill that tells Claude how to write that JSON.
+Diagram and storyboard artifacts in Claude's dark theme, written in plain HTML, CSS and JavaScript. Each artifact draws a JSON file, and each comes with a skill that tells Claude how to write that JSON.
 
 | Artifact | Draws | Skill |
 | --- | --- | --- |
 | [ER diagram](artifacts/er-diagram/er-diagram.html) | Tables, columns, PK and FK keys, crow's foot relationships | [SKILL.md](artifacts/er-diagram/SKILL.md) |
 | [Class diagram](artifacts/class-diagram/class-diagram.html) | UML classes, attributes, methods, inheritance, implementation, dependency, aggregation, composition | [SKILL.md](artifacts/class-diagram/SKILL.md) |
+| [Storyboard](artifacts/storyboard/storyboard.html) | Numbered screens from pictures or drawn wireframes, with titles, captions, arrows, wrapping rows and branches | [SKILL.md](artifacts/storyboard/SKILL.md) |
 
 The editors are ported from [Boxline](https://github.com/FlemingJohn/boxline), without React or a build step.
 
@@ -50,10 +51,21 @@ claude-artifact/
     │   ├── schema.json
     │   ├── example.json
     │   └── SKILL.md
-    └── class-diagram/
-        ├── class-diagram.html
-        ├── class-diagram.css
-        ├── class-diagram.js
+    ├── class-diagram/
+    │   ├── class-diagram.html
+    │   ├── class-diagram.css
+    │   ├── class-diagram.js
+    │   ├── schema.json
+    │   ├── example.json
+    │   └── SKILL.md
+    └── storyboard/
+        ├── storyboard.html
+        ├── storyboard.css
+        ├── storyboard.js
+        ├── storyboard-icons.js
+        ├── storyboard-screen.js
+        ├── storyboard-connectors.js
+        ├── example-images/
         ├── schema.json
         ├── example.json
         └── SKILL.md
@@ -97,6 +109,12 @@ Open the HTML file in a browser. No server or install is needed.
 
 Boxline `.boxline.json` files open in the matching artifact.
 
+The storyboard is a page to read, not a canvas:
+
+- **Open:** click a frame to see it full size, then use Previous and Next or the arrow keys to walk the flow.
+- **Per row:** pick 2, 3 or 4 frames per row. Rows wrap and the arrows follow.
+- **JSON:** shows the storyboard as JSON. Paste JSON there to redraw, or open a `.json` file.
+
 ## The JSON
 
 ER diagram:
@@ -131,12 +149,25 @@ Class diagram:
 }
 ```
 
-Leave out `x` and `y` and the artifact lays the boxes out itself. The full rules are in each `schema.json`.
+Storyboard:
+
+```json
+{
+  "kind": "storyboard",
+  "title": "Checkout",
+  "frames": [
+    { "id": "cart", "title": "Cart", "caption": "Review items", "icon": "list", "image": "shots/cart.png", "next": ["pay"] },
+    { "id": "pay", "title": "Pay", "caption": "Card or wallet", "icon": "approval", "screen": { "heading": "Pay", "blocks": [{ "kind": "button", "text": "Pay now" }] } }
+  ]
+}
+```
+
+Leave out `x` and `y` and the diagram artifacts lay the boxes out themselves. The full rules are in each `schema.json`.
 
 ## Adding an artifact
 
 1. Make a folder in `artifacts/` with its HTML, CSS, JS, `schema.json`, `example.json` and `SKILL.md`.
-2. Link `shared/claude-dark-theme.css` for the theme, and the shared editor files if it is a diagram.
+2. Link `shared/claude-dark-theme.css` for the theme, and the shared editor files if it is a diagram. The storyboard also uses `shared/diagram-editor.css` for its top bar and JSON panel.
 3. Add one entry to `artifacts` in `index.json`.
 
 ## Theme
