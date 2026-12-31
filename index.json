@@ -3,8 +3,15 @@
   "description": "Plain HTML, CSS and JavaScript artifacts in Claude's dark theme. Each one draws the JSON in its diagram-data block, and its skill says how to write that JSON.",
   "shared": {
     "theme": "shared/claude-dark-theme.css",
-    "styles": ["shared/diagram-editor.css"],
-    "scripts": ["shared/diagram-geometry.js", "shared/diagram-layout.js", "shared/diagram-history.js", "shared/diagram-editor.js"]
+    "styles": [
+      "shared/diagram-editor.css"
+    ],
+    "scripts": [
+      "shared/diagram-geometry.js",
+      "shared/diagram-layout.js",
+      "shared/diagram-history.js",
+      "shared/diagram-editor.js"
+    ]
   },
   "artifacts": [
     {
@@ -30,6 +37,23 @@
       "example": "artifacts/class-diagram/example.json",
       "skill": "artifacts/class-diagram/SKILL.md",
       "use_for": "UML classes, interfaces, attributes, methods, inheritance and other links between classes."
+    },
+    {
+      "name": "Storyboard",
+      "kind": "storyboard",
+      "folder": "artifacts/storyboard",
+      "html": "artifacts/storyboard/storyboard.html",
+      "styles": "artifacts/storyboard/storyboard.css",
+      "scripts": [
+        "artifacts/storyboard/storyboard-icons.js",
+        "artifacts/storyboard/storyboard-screen.js",
+        "artifacts/storyboard/storyboard-connectors.js",
+        "artifacts/storyboard/storyboard.js"
+      ],
+      "schema": "artifacts/storyboard/schema.json",
+      "example": "artifacts/storyboard/example.json",
+      "skill": "artifacts/storyboard/SKILL.md",
+      "use_for": "A flow of screens or mocks as numbered frames with titles, captions and arrows, including rows that wrap and branches."
     }
   ]
 }
