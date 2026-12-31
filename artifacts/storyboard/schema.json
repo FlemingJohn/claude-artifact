@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FlemingJohn/claude-artifact/artifacts/storyboard/schema.json",
+  "title": "Storyboard",
+  "description": "Numbered frames in flow order, each a picture or a simple drawn screen, joined by arrows. Drawn by storyboard.html.",
+  "type": "object",
+  "required": ["kind", "frames"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "storyboard"
+    },
+    "title": {
+      "type": "string",
+      "description": "Shown as the page heading."
+    },
+    "description": {
+      "type": "string",
+      "description": "One line under the heading saying what the flow covers."
+    },
+    "perRow": {
+      "enum": [2, 3, 4],
+      "description": "Frames per row on a wide screen. Defaults to 3. Smaller screens show fewer, and phones show one."
+    },
+    "frames": {
+      "type": "array",
+      "description": "In flow order. The number on each frame is its place in this list.",
+      "items": {
+        "$ref": "#/$defs/frame"
+      }
+    }
+  },
+  "$defs": {
+    "frame": {
+      "type": "object",
+      "required": ["id", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique id that next steps point to."
+        },
+        "title": {
+          "type": "string",
+          "description": "A few words naming the step. Shown on one line."
+        },
+        "caption": {
+          "type": "string",
+          "description": "One short line on what happens in the step. Longer text is cut."
+        },
+        "icon": {
+          "$ref": "#/$defs/icon",
+          "description": "Shown beside the title. Defaults to image."
+        },
+        "image": {
+          "type": "string",
+          "description": "A picture of the screen: a URL, a path relative to the HTML file, or a data URI. Cropped from the top left to a 16 by 10 frame, and shown whole when the frame is opened."
+        },
+        "alt": {
+          "type": "string",
+          "description": "Text for the picture. Defaults to the title."
+        },
+        "screen": {
+          "$ref": "#/$defs/screen",
+          "description": "A simple drawn screen, used when there is no image."
+        },
+        "next": {
+          "description": "The frame or frames that come after this one. Two or more make a branch.",
+          "oneOf": [
+            { "type": "string" },
+            {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  { "type": "string" },
+                  { "$ref": "#/$defs/step" }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": ["to"],
+      "additionalProperties": false,
+      "properties": {
+        "to": {
+          "type": "string",
+          "description": "Id of the next frame."
+        },
+        "label": {
+          "type": "string",
+          "description": "One or two words on the arrow, such as Approve or Save it. Use it to tell branches apart."
+        }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "heading": {
+          "type": "string",
+          "description": "Heading at the top of the drawn screen. Defaults to the frame title."
+        },
+        "sidebar": {
+          "type": "boolean",
+          "description": "Draws a navigation sidebar on the left."
+        },
+        "blocks": {
+          "type": "array",
+          "description": "Drawn from top to bottom. A plain string is a text block.",
+          "items": {
+            "oneOf": [
+              { "type": "string" },
+              { "$ref": "#/$defs/block" }
+            ]
+          }
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": ["text", "card", "button", "field", "lines"],
+          "description": "text is a line of copy, card a bordered box, button a filled button, field an input box, lines grey placeholder bars."
+        },
+        "text": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6,
+          "description": "Number of placeholder bars for lines. Defaults to 2."
+        }
+      }
+    },
+    "icon": {
+      "enum": ["home", "chat", "cards", "run", "approval", "workflow", "list", "agent", "page", "search", "settings", "image", "mail", "user"]
+    }
+  }
+}
