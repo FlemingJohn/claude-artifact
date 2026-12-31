@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storyboard</title>
+  <meta name="claude:search" content="A storyboard of numbered screens in a dark theme with an orange accent. Each frame shows a screenshot or a simple drawn screen with a title and a one-line caption, and orange arrows join the frames in flow order, wrapping across rows and splitting into branches. Click a frame to step through the flow full size, and edit the storyboard as JSON. Also called a user flow, screen flow or wireflow.">
+  <link rel="stylesheet" href="../../shared/claude-dark-theme.css">
+  <link rel="stylesheet" href="../../shared/diagram-editor.css">
+  <link rel="stylesheet" href="storyboard.css">
+</head>
+<body>
+  <div class="editor">
+    <header class="top-bar">
+      <h1 class="brand">Story<span class="brand-accent">board</span></h1>
+      <nav class="top-bar-actions">
+        <span id="frame-count" class="meta"></span>
+        <span id="branch-count" class="meta"></span>
+        <div class="row-picker" role="group" aria-label="Frames per row">
+          <span class="row-picker-label" data-icon="columns">Per row</span>
+          <button class="button row-button" type="button" data-per-row="2">2</button>
+          <button class="button row-button" type="button" data-per-row="3">3</button>
+          <button class="button row-button" type="button" data-per-row="4">4</button>
+        </div>
+        <button id="json-button" class="button" type="button" data-icon="code">JSON</button>
+      </nav>
+    </header>
+    <main class="workspace">
+      <section class="board-scroll" aria-label="Storyboard">
+        <div class="board-header">
+          <h2 class="board-title"><span id="title-icon" class="title-icon"></span><span id="storyboard-title"></span></h2>
+          <p id="storyboard-description" class="board-description"></p>
+        </div>
+        <p id="empty-note" class="empty-note" hidden>No frames yet. Open the JSON panel and add frames to draw the storyboard.</p>
+        <div id="board" class="board">
+          <svg id="line-layer" class="connector-layer" aria-hidden="true">
+            <defs>
+              <marker id="connector-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+                <path class="connector-arrow-head" d="M0 0 L10 5 L0 10 Z"/>
+              </marker>
+            </defs>
+            <g id="line-group"></g>
+          </svg>
+          <div id="frame-grid" class="frame-grid"></div>
+          <div id="label-layer" class="label-layer"></div>
+        </div>
+      </section>
+      <aside id="json-panel" class="json-panel" hidden>
+        <h2 class="json-panel-heading">Storyboard JSON</h2>
+        <textarea id="json-field" class="json-field" spellcheck="false" aria-label="Storyboard JSON"></textarea>
+        <p id="json-message" class="json-message"></p>
+        <div class="json-actions">
+          <button id="copy-button" class="button" type="button" data-icon="copy">Copy</button>
+          <button id="load-button" class="button" type="button" data-icon="open">Open file</button>
+          <input id="file-input" class="file-input" type="file" accept=".json,application/json">
+        </div>
+      </aside>
+    </main>
+  </div>
+  <dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
+    <header class="viewer-header">
+      <div class="viewer-heading">
+        <h2 id="viewer-title-row" class="viewer-title"><span id="viewer-icon" class="viewer-icon"></span><span id="viewer-title"></span></h2>
+        <p id="viewer-caption" class="viewer-caption"></p>
+      </div>
+      <button id="viewer-close" class="button icon-button" type="button" aria-label="Close" data-icon="close"></button>
+    </header>
+    <div id="viewer-media" class="viewer-media"></div>
+    <footer class="viewer-footer">
+      <span id="viewer-position" class="meta"></span>
+      <div class="viewer-steps">
+        <button id="viewer-previous" class="button" type="button" data-icon="previous">Previous</button>
+        <button id="viewer-next" class="button" type="button" data-icon="next">Next</button>
+      </div>
+    </footer>
+  </dialog>
+  <script type="application/json" id="diagram-data">
+{
+  "kind": "storyboard",
+  "title": "Helm chat flow",
+  "description": "From what Helm noticed overnight to a saved workflow, one screen at a time.",
+  "perRow": 3,
+  "frames": [
+    {
+      "id": "home",
+      "title": "Home: Helm noticed 5 things",
+      "caption": "Overnight finds as equal cards, each with one next step",
+      "icon": "home",
+      "image": "example-images/01-home-helm-noticed.jpg",
+      "next": ["chat"]
+    },
+    {
+      "id": "chat",
+      "title": "Tap a card to open a chat",
+      "caption": "Helm starts the chat with the revision D details",
+      "icon": "chat",
+      "image": "example-images/02-chat-started-by-helm.jpg",
+      "next": ["reply"]
+    },
+    {
+      "id": "reply",
+      "title": "Reply with quote and rule cards",
+      "caption": "The draft quote and failing rules sit inside the reply",
+      "icon": "cards",
+      "image": "example-images/03-reply-with-cards.jpg",
+      "next": [
+        { "to": "run", "label": "Run it" },
+        { "to": "save", "label": "Save it" }
+      ]
+    },
+    {
+      "id": "run",
+      "title": "Live run card and approval",
+      "caption": "The run shows its steps and waits for an approval in chat",
+      "icon": "run",
+      "image": "example-images/04-run-and-approval.jpg"
+    },
+    {
+      "id": "save",
+      "title": "Save the chat as a workflow",
+      "caption": "Helm turns the steps into a workflow for every new enquiry",
+      "icon": "workflow",
+      "image": "example-images/05-save-as-workflow.jpg",
+      "next": ["chats"]
+    },
+    {
+      "id": "chats",
+      "title": "All chats page",
+      "caption": "Every chat in one table, with search and filters",
+      "icon": "list",
+      "image": "example-images/06-all-chats.jpg",
+      "next": ["agents"]
+    },
+    {
+      "id": "agents",
+      "title": "Agents page",
+      "caption": "The agents behind the chats, and a card to make your own",
+      "icon": "agent",
+      "image": "example-images/07-agents.jpg"
+    }
+  ]
+}
+  </script>
+  <script src="storyboard-icons.js"></script>
+  <script src="storyboard-screen.js"></script>
+  <script src="storyboard-connectors.js"></script>
+  <script src="storyboard.js"></script>
+</body>
+</html>
